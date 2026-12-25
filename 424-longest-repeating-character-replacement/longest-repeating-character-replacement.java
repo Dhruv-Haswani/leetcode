@@ -1,23 +1,24 @@
 class Solution {
     public int characterReplacement(String s, int k) {
-        int[] freq = new int[26];
-        int i = 0;
-        int maxFreq = 0;
-        int ans = 0;
-        for(int j = 0 ; j < s.length() ; j++){
-            int idx = s.charAt(j)-'A';
-            freq[idx]++;
-            maxFreq = Math.max(maxFreq,freq[idx]);
-            int window = j - i + 1;
-            int replacements = window - maxFreq;
-            while(replacements > k) {
-                freq[s.charAt(i)-'A']--;
-                i++;
-                window = j - i + 1;
-                replacements = window - maxFreq;
+        int l = 0;
+        int best = 0;
+        int[] count = new int[26];
+        int maxC = 0;
+
+        for (int r = 0; r < s.length(); r++) {
+
+            count[s.charAt(r) - 'A']++;
+
+            maxC = Math.max(maxC, count[s.charAt(r) - 'A']);
+
+            while ((r - l + 1) - maxC > k) {
+                count[s.charAt(l) - 'A']--;
+                l++;
             }
-            ans = Math.max(ans,window);
+
+            best = Math.max(best, r - l + 1);
         }
-        return ans;
+
+        return best;
     }
 }
