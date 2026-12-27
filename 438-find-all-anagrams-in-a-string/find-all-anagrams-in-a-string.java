@@ -1,29 +1,15 @@
 class Solution {
     public List<Integer> findAnagrams(String s, String p) {
-        List<Integer> res = new ArrayList<>();
-        if(s.length()<p.length()) return res;
-        int[] pFreq = new int[26];
-        int[] windowFreq = new int[26];
-        for(char c : p.toCharArray()) {
-            pFreq[c-'a']++;
-        }
-        for(int i = 0 ; i < p.length();i++) {
-            windowFreq[s.charAt(i)-'a']++;
-        }
-        if(Arrays.equals(pFreq,windowFreq)) {
-            res.add(0);
-        }
-        for(int i = p.length(); i < s.length() ; i++) {
-            windowFreq[s.charAt(i-p.length())-'a']--;
-            windowFreq[s.charAt(i) - 'a']++;
-        
-        if(Arrays.equals(pFreq,windowFreq)) {
-            res.add(i-p.length() + 1);
-        }
-        }
-        return res;
-
-
-        
+    int[] need = new int[26], have = new int[26];
+    for (char c : p.toCharArray()) need[c - 'a']++;
+    List<Integer> res = new ArrayList<>();
+    for (int right = 0; right < s.length(); right++) {
+        have[s.charAt(right) - 'a']++;
+        if (right >= p.length())
+            have[s.charAt(right - p.length()) - 'a']--;
+        if (Arrays.equals(have, need))
+            res.add(right - p.length() + 1);
     }
+    return res;
+}
 }
