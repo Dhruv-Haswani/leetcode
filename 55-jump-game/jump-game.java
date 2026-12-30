@@ -1,12 +1,16 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        int farthest = 0;
-        
-        for (int i = 0; i < nums.length; i++) {
-            if (i > farthest) return false; // stuck
-            farthest = Math.max(farthest, i + nums[i]);
+        int n = nums.length;
+        int maxR = nums[0];
+        for(int i=1;i<n;i++){
+            if(i>maxR){
+                return false;
+            }
+            maxR = Math.max(maxR,i+nums[i]);
+            if(maxR>=n-1){
+                return true;
+            }
         }
-        
-        return true; // if loop finishes, we can reach the end
+        return true;
     }
 }
